@@ -18,8 +18,10 @@
                             <h5 class="card-title">Roles list</h5>
                         </div>
                         <div class="col-md-6" style="text-align:right">
+                            @if(!empty($PermissionAdd))
                             <a href="{{ url('/panel/role/add') }}" class="btn btn-primary"
                                 style="margin-top:10px;">Add</a>
+                            @endif
                         </div>
                     </div>
 
@@ -32,7 +34,10 @@
                                 <th scope="col">#</th>
                                 <th scope="col">Name</th>
                                 <th scope="col">Date</th>
+                                @if(!empty($PermissionEdit) || !empty($PermissionDelete))
                                 <th scope="col">Action</th>
+                                @endif
+
                             </tr>
                         </thead>
                         <tbody>
@@ -42,10 +47,14 @@
                                 <td>{{ $value->name }}</td>
                                 <td>{{ $value->created_at }}</td>
                                 <td>
+                                    @if(!empty($PermissionEdit))
                                     <a href="{{ url('/panel/role/edit/'.$value->id) }}"
                                         class="btn btn-primary btn-sm">Edit</a>
+                                    @endif
+                                    @if(!empty($PermissionDelete))
                                     <a href="{{ url('/panel/role/delete/'.$value->id) }}"
                                         class="btn btn-danger btn-sm">Delete</a>
+                                    @endif
                                 </td>
                             </tr>
                             @endforeach

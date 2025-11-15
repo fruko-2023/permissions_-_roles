@@ -6,16 +6,30 @@ use Illuminate\Http\Request;
 use App\Models\Role;
 use App\Models\Permission;
 use App\Models\Permission_role;
+use Illuminate\Support\Facades\Auth;
 
 class RoleController extends Controller
 {
     public function list()
     {
+
+        $PermissionRole = Permission_role::getPermission('role', Auth::user()->role_id);
+        if (empty($PermissionRole)) {
+            abort(404);
+        }
+        $data['PermissionAdd'] = Permission_role::getPermission('add-role', Auth::user()->role_id);
+        $data['PermissionEdit'] = Permission_role::getPermission('edit-role', Auth::user()->role_id);
+        $data['PermissionDelete'] = Permission_role::getPermission('delete-role', Auth::user()->role_id);
+
         $data['getRecord'] = Role::getRecord();
         return view('panel.role.list', $data);
     }
     public function add()
     {
+        $PermissionRole = Permission_role::getPermission('add-role', Auth::user()->role_id);
+        if (empty($PermissionRole)) {
+            abort(404);
+        }
         // $getPermission = Permission::getRecord();
         // dd($getPermission);
         //These two lines below is for getting Permissiondata
@@ -25,6 +39,10 @@ class RoleController extends Controller
     }
     public function insert(Request $request)
     {
+        $PermissionRole = Permission_role::getPermission('add-role', Auth::user()->role_id);
+        if (empty($PermissionRole)) {
+            abort(404);
+        }
 
         // return dd($request->all());
         $save = new Role;
@@ -38,6 +56,12 @@ class RoleController extends Controller
     }
     public function edit($id)
     {
+
+        $PermissionRole = Permission_role::getPermission('edit-role', Auth::user()->role_id);
+        if (empty($PermissionRole)) {
+            abort(404);
+        }
+
         $data['getRecord'] = Role::getMoja($id);
         //These two lines below are for getting permission and permission and role
 
@@ -50,6 +74,11 @@ class RoleController extends Controller
     }
     public function update($id, Request $request)
     {
+        $PermissionRole = Permission_role::getPermission('edit-role', Auth::user()->role_id);
+        if (empty($PermissionRole)) {
+            abort(404);
+        }
+
         $save = Role::getMoja($id);
         $save->name = $request->name;
         $save->save();
@@ -61,6 +90,11 @@ class RoleController extends Controller
     }
     public function delete($id)
     {
+        $PermissionRole = Permission_role::getPermission('delete-role', Auth::user()->role_id);
+        if (empty($PermissionRole)) {
+            abort(404);
+        }
+
         $save = Role::getMoja($id);
         $save->delete();
         return redirect('/panel/role')->with('success', 'Role deleted successfully');
